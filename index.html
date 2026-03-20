@@ -5,167 +5,191 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FinControl — Demo</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0a0a0f;
-  --card:#13131a;
-  --card2:#1a1a24;
-  --border:#2a2a38;
-  --green:#00e676;
-  --blue:#4dabf7;
-  --amber:#ffd43b;
-  --red:#ff6b6b;
-  --purple:#cc5de8;
-  --t1:#f0f0f8;
-  --t2:#a0a0b8;
-  --t3:#505068;
+  --bg:#f2f2f7;
+  --white:#ffffff;
+  --blue:#2563eb;
+  --blue2:#1d4ed8;
+  --green:#16a34a;
+  --red:#dc2626;
+  --amber:#d97706;
+  --t1:#111827;
+  --t2:#6b7280;
+  --t3:#9ca3af;
+  --bdr:#e5e7eb;
   --r:14px;
 }
-body{background:var(--bg);color:var(--t1);font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden}
+body{background:var(--bg);color:var(--t1);font-family:'Inter',sans-serif;min-height:100vh}
 
-/* ── HERO ── */
-.hero{padding:60px 20px 40px;text-align:center;position:relative;overflow:hidden}
-.hero::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,230,118,0.08) 0%,transparent 70%);pointer-events:none}
-.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,230,118,0.1);border:1px solid rgba(0,230,118,0.2);color:var(--green);padding:6px 16px;border-radius:100px;font-size:12px;font-weight:600;letter-spacing:1px;margin-bottom:24px}
-.badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.5)}}
-h1{font-size:clamp(32px,8vw,64px);font-weight:700;line-height:1.1;margin-bottom:16px}
-h1 span{color:var(--green)}
-.sub{color:var(--t2);font-size:16px;max-width:500px;margin:0 auto 40px}
+/* HERO */
+.hero{background:var(--blue);padding:48px 20px 36px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;bottom:-30px;left:0;right:0;height:60px;background:var(--bg);border-radius:50% 50% 0 0/100% 100% 0 0}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;padding:5px 14px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1px;margin-bottom:20px}
+.hero h1{font-size:clamp(26px,7vw,48px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:10px}
+.hero p{color:rgba(255,255,255,.75);font-size:14px;max-width:380px;margin:0 auto 28px}
 
-/* ── TABS ── */
-.tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 20px;margin-bottom:32px}
-.tab{padding:10px 20px;border-radius:100px;border:1.5px solid var(--border);background:transparent;color:var(--t2);font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
-.tab.active{background:var(--green);border-color:var(--green);color:#000}
-.tab:hover:not(.active){border-color:var(--t3);color:var(--t1)}
+/* CURRENCY */
+.currency-bar{display:flex;justify-content:center;padding:16px 16px 8px}
+.currency-wrap{background:var(--white);border:1.5px solid var(--bdr);border-radius:100px;display:flex;align-items:center;gap:8px;padding:8px 16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.currency-wrap label{font-size:12px;font-weight:600;color:var(--t2)}
+.currency-wrap select{border:none;background:transparent;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--t1);outline:none;cursor:pointer}
 
-/* ── PANELS ── */
-.panel{display:none;animation:fadeIn .3s ease}
+/* TABS */
+.tabs{display:flex;gap:6px;padding:8px 16px 16px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:9px 18px;border-radius:100px;border:1.5px solid var(--bdr);background:var(--white);color:var(--t2);font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap}
+.tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* PANELS */
+.panel{display:none;animation:fadeIn .25s ease}
 .panel.active{display:block}
-@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-.wrap{max-width:420px;margin:0 auto;padding:0 16px 60px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.wrap{max-width:420px;margin:0 auto;padding:0 14px 80px}
 
-/* ── PHONE FRAME ── */
-.phone{background:var(--card);border-radius:24px;border:1.5px solid var(--border);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.6)}
-.topbar{background:var(--card2);padding:14px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
-.topbar-logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
-.topbar-logo .icon{width:30px;height:30px;background:#1a1a1a;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px}
-.topbar-user{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2)}
+/* TOPBAR */
+.topbar{background:var(--white);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--bdr)}
+.topbar-left{display:flex;align-items:center;gap:9px}
+.topbar-icon{width:32px;height:32px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.topbar-title{font-weight:700;font-size:15px;color:var(--t1)}
+.topbar-user{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--t2);background:var(--bg);padding:6px 12px;border-radius:100px;border:1px solid var(--bdr)}
 .dot{width:7px;height:7px;background:var(--green);border-radius:50%}
-.content{padding:16px}
 
-/* ── CARDS ── */
-.sec{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--t3);margin:16px 0 10px;text-transform:uppercase}
-.card{background:var(--card2);border-radius:var(--r);border:1px solid var(--border);margin-bottom:10px;overflow:hidden}
-.card-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
-.card-row+.card-row{border-top:1px solid var(--border)}
+/* PHONE */
+.phone{background:var(--white);border-radius:20px;border:1px solid var(--bdr);overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.08)}
+.content{padding:14px;background:var(--bg)}
 
-/* ── STATS ── */
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
-.stat{background:var(--card2);border-radius:var(--r);border:1px solid var(--border);padding:14px}
-.stat-label{font-size:10px;font-weight:700;letter-spacing:1px;color:var(--t3);text-transform:uppercase;margin-bottom:4px}
-.stat-val{font-size:22px;font-weight:700}
-.stat-sub{font-size:11px;color:var(--t3);margin-top:2px}
-.green{color:var(--green)}
-.blue{color:var(--blue)}
-.amber{color:var(--amber)}
-.red{color:var(--red)}
-.purple{color:var(--purple)}
+/* SEC */
+.sec{font-size:11px;font-weight:700;letter-spacing:1.2px;color:var(--t2);margin:14px 0 8px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
 
-/* ── LOAN CARD ── */
-.loan{background:var(--card2);border-radius:var(--r);border:1px solid var(--border);padding:14px 16px;margin-bottom:8px;position:relative}
-.loan-name{font-weight:700;font-size:15px;margin-bottom:4px}
-.loan-meta{font-size:12px;color:var(--t2);display:flex;gap:10px;flex-wrap:wrap}
-.loan-amt{font-size:18px;font-weight:700;color:var(--blue);margin-top:8px}
-.loan-progress{height:4px;background:var(--border);border-radius:2px;margin-top:10px;overflow:hidden}
-.loan-bar{height:100%;border-radius:2px;transition:width .6s ease}
-.badge-status{display:inline-block;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.5px}
-.badge-active{background:rgba(0,230,118,.15);color:var(--green)}
-.badge-urgent{background:rgba(255,212,59,.15);color:var(--amber)}
-.badge-overdue{background:rgba(255,107,107,.15);color:var(--red)}
-.badge-paid{background:rgba(77,171,247,.15);color:var(--blue)}
+/* STATS */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.stat{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);padding:14px}
+.stat-label{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--t3);text-transform:uppercase;margin-bottom:6px}
+.stat-val{font-size:20px;font-weight:800;color:var(--t1);line-height:1.1}
+.stat-sub{font-size:11px;color:var(--t3);margin-top:3px}
+.c-blue{color:var(--blue)}
+.c-green{color:var(--green)}
+.c-red{color:var(--red)}
+.c-amber{color:var(--amber)}
 
-/* ── COLABS ── */
-.colab{background:var(--card2);border-radius:var(--r);border:1px solid var(--border);padding:14px 16px;margin-bottom:8px}
-.colab-name{font-weight:700;font-size:15px}
-.colab-meta{font-size:12px;color:var(--t2);margin-top:4px}
-.colab-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
-.colab-stat{background:var(--bg);border-radius:8px;padding:8px;text-align:center}
-.colab-stat-val{font-size:16px;font-weight:700}
-.colab-stat-lbl{font-size:9px;color:var(--t3);letter-spacing:.5px;text-transform:uppercase}
-.colab-btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
-.btn{padding:7px 14px;border-radius:100px;border:1.5px solid;font-size:12px;font-weight:600;cursor:pointer;font-family:'Space Grotesk',sans-serif}
-.btn-green{background:rgba(0,230,118,.1);border-color:var(--green);color:var(--green)}
-.btn-red{background:rgba(255,107,107,.1);border-color:var(--red);color:var(--red)}
-.btn-gray{background:transparent;border-color:var(--border);color:var(--t2)}
-.btn-blue{background:rgba(77,171,247,.1);border-color:var(--blue);color:var(--blue)}
+/* CARD */
+.card{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);margin-bottom:8px;overflow:hidden}
+.card-pad{padding:14px 16px}
 
-/* ── ADMIN CARD ── */
-.admin-card{background:var(--card2);border-radius:var(--r);border:1px solid var(--border);padding:14px 16px;margin-bottom:8px}
-.admin-name{font-weight:700;font-size:16px}
-.admin-meta{font-size:12px;color:var(--t2);margin:4px 0 10px}
-.admin-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
-.admin-stat{background:var(--bg);border-radius:8px;padding:8px;text-align:center}
+/* ADMIN CARD */
+.admin-card{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);margin-bottom:8px;overflow:hidden}
+.admin-head{padding:14px 16px;border-bottom:1px solid var(--bdr)}
+.admin-name{font-weight:700;font-size:15px;color:var(--t1)}
+.admin-meta{font-size:12px;color:var(--t2);margin-top:3px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.admin-stat{padding:12px;text-align:center;border-right:1px solid var(--bdr)}
+.admin-stat:last-child{border-right:none}
+.admin-stat-val{font-size:18px;font-weight:800}
+.admin-stat-lbl{font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--t3);margin-top:2px}
+.admin-btns{padding:10px 12px;display:flex;gap:6px;flex-wrap:wrap;background:var(--bg);border-top:1px solid var(--bdr)}
 
-/* ── FORM ── */
-.form-group{margin-bottom:12px}
-.form-label{font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--t3);text-transform:uppercase;margin-bottom:6px;display:block}
-.form-input{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:12px 14px;color:var(--t1);font-size:14px;font-family:'Space Grotesk',sans-serif;outline:none}
-.form-input:focus{border-color:var(--green)}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.form-preview{background:var(--bg);border-radius:10px;border:1px solid var(--border);padding:14px;margin-top:8px}
-.preview-row{display:flex;justify-content:space-between;padding:4px 0;font-size:13px}
-.big-btn{width:100%;padding:16px;background:var(--green);color:#000;font-weight:700;font-size:15px;border-radius:12px;border:none;font-family:'Space Grotesk',sans-serif;cursor:pointer;margin-top:12px}
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.3px}
+.badge-active{background:#dcfce7;color:var(--green)}
+.badge-urgent{background:#fef9c3;color:var(--amber)}
+.badge-overdue{background:#fee2e2;color:var(--red)}
+.badge-blocked{background:#fee2e2;color:var(--red)}
 
-/* ── ROUTE ── */
-.route-zone{background:var(--card2);border-radius:var(--r);border:1px solid var(--border);margin-bottom:12px;overflow:hidden}
-.route-zone-header{padding:12px 16px;border-bottom:1px solid var(--border);font-weight:700;font-size:13px;display:flex;justify-content:space-between}
+/* BTN */
+.btn{padding:7px 14px;border-radius:8px;border:1.5px solid;font-size:12px;font-weight:600;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s}
+.btn-red{background:#fff;border-color:var(--red);color:var(--red)}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff}
+.btn-gray{background:#fff;border-color:var(--bdr);color:var(--t2)}
+.btn-blue{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* LOAN */
+.loan{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);padding:14px 16px;margin-bottom:8px}
+.loan-name{font-weight:700;font-size:15px;color:var(--t1)}
+.loan-meta{font-size:12px;color:var(--t2);margin-top:3px;display:flex;gap:10px}
+.loan-amt{font-size:17px;font-weight:800;color:var(--blue);margin-top:8px}
+.loan-prog{height:5px;background:var(--bdr);border-radius:3px;margin-top:10px;overflow:hidden}
+.loan-bar{height:100%;border-radius:3px}
+.loan-note{font-size:11px;color:var(--t3);margin-top:5px}
+
+/* COLAB */
+.colab{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);margin-bottom:8px;overflow:hidden}
+.colab-head{padding:13px 16px;border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;align-items:flex-start}
+.colab-name{font-weight:700;font-size:15px;color:var(--t1)}
+.colab-meta{font-size:12px;color:var(--t2);margin-top:3px}
+.colab-grid{display:grid;grid-template-columns:1fr 1fr 1fr;border-bottom:1px solid var(--bdr)}
+.colab-stat{padding:10px;text-align:center;border-right:1px solid var(--bdr)}
+.colab-stat:last-child{border-right:none}
+.colab-stat-val{font-size:15px;font-weight:800}
+.colab-stat-lbl{font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--t3);text-transform:uppercase;margin-top:2px}
+.colab-btns{padding:10px 12px;display:flex;gap:6px;background:var(--bg)}
+
+/* FORM */
+.form-section{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);margin-bottom:10px;overflow:hidden}
+.form-sec-title{padding:12px 16px;font-size:12px;font-weight:700;letter-spacing:.8px;color:var(--t2);text-transform:uppercase;border-bottom:1px solid var(--bdr);background:var(--bg)}
+.form-body{padding:14px 16px}
+.fg{margin-bottom:12px}
+.fg:last-child{margin-bottom:0}
+.fl{font-size:10px;font-weight:700;letter-spacing:.8px;color:var(--t3);text-transform:uppercase;display:block;margin-bottom:5px}
+.fi{width:100%;background:#fff;border:1.5px solid var(--bdr);border-radius:10px;padding:11px 13px;color:var(--t1);font-size:14px;font-family:'Inter',sans-serif;outline:none}
+.fi:focus{border-color:var(--blue)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.preview{background:var(--bg);border-radius:10px;border:1px solid var(--bdr);padding:13px;margin-top:10px}
+.prev-row{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:13px}
+.prev-row+.prev-row{border-top:1px solid var(--bdr)}
+.prev-total{display:flex;justify-content:space-between;align-items:center;padding:10px 0 4px;font-size:15px;font-weight:800;border-top:1.5px solid var(--bdr);margin-top:4px}
+
+/* BIG BTN */
+.big-btn{width:100%;padding:15px;background:var(--blue);color:#fff;font-weight:700;font-size:15px;border-radius:12px;border:none;font-family:'Inter',sans-serif;cursor:pointer;margin-top:12px;letter-spacing:.3px}
+.big-btn:active{background:var(--blue2)}
+
+/* ROUTE */
+.route-zone{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);margin-bottom:10px;overflow:hidden}
+.route-head{padding:11px 16px;background:var(--bg);border-bottom:1px solid var(--bdr);display:flex;justify-content:space-between;font-size:12px;font-weight:700}
 .route-item{padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
-.route-item+.route-item{border-top:1px solid var(--border)}
+.route-item+.route-item{border-top:1px solid var(--bdr)}
+.route-name{font-weight:700;font-size:14px}
+.route-meta{font-size:11px;color:var(--t2);margin-top:2px}
 
-/* ── BOTTOMNAV ── */
-.bottomnav{display:flex;background:var(--card2);border-top:1px solid var(--border);padding:10px 0 6px}
-.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--t3);cursor:pointer;font-weight:600}
-.nav-item.active{color:var(--green)}
-.nav-item span{font-size:18px}
+/* BOTTOMNAV */
+.bottomnav{display:flex;background:var(--white);border-top:1px solid var(--bdr);padding:8px 0 4px}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--t3);cursor:pointer;text-transform:uppercase}
+.nav-item.active{color:var(--blue)}
+.nav-item span{font-size:20px}
 
-/* ── TOAST ── */
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--card2);border:1.5px solid var(--green);border-radius:100px;padding:10px 20px;font-size:13px;font-weight:600;color:var(--green);transition:transform .3s ease;z-index:99;white-space:nowrap}
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--t1);border-radius:100px;padding:10px 22px;font-size:13px;font-weight:600;color:#fff;transition:transform .3s cubic-bezier(.34,1.56,.64,1);z-index:99;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.2)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 
-/* ── FEATURES ── */
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;max-width:420px;margin:0 auto 32px;padding:0 16px}
-.feature{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-align:center}
-.feature-icon{font-size:24px;margin-bottom:8px}
-.feature-title{font-size:13px;font-weight:700;margin-bottom:4px}
-.feature-desc{font-size:11px;color:var(--t3)}
+/* ALERT CARD */
+.alert-card{background:var(--white);border-radius:var(--r);border:1.5px solid #fecaca;margin-bottom:8px;padding:13px 16px}
+.alert-title{font-weight:700;font-size:13px;color:var(--red)}
+.alert-detail{font-size:12px;color:var(--t2);margin-top:4px}
+.alert-time{font-size:11px;color:var(--t3);margin-top:4px}
 
-/* ── ROLE LEGEND ── */
-.roles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:8px}
-.role-badge{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;font-size:12px;font-weight:600;border:1px solid}
+/* FEATURES */
+.features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.feature{background:var(--white);border-radius:var(--r);border:1px solid var(--bdr);padding:14px;text-align:center}
+.feature-icon{font-size:22px;margin-bottom:6px}
+.feature-title{font-size:12px;font-weight:700;color:var(--t1)}
+.feature-desc{font-size:11px;color:var(--t3);margin-top:3px}
 </style>
 </head>
 <body>
 
 <!-- HERO -->
 <div class="hero">
-  <div class="badge">DEMO INTERACTIVO</div>
-  <h1>Controla tus<br><span>préstamos</span><br>desde el celular</h1>
-  <p class="sub">Sistema completo para gestión de préstamos. 3 niveles de acceso. Tiempo real.</p>
+  <div class="hero-badge">✦ DEMO INTERACTIVO</div>
+  <h1>Gestiona tus<br>préstamos con<br>total control</h1>
+  <p>Sistema completo para prestamistas. 3 niveles de acceso, tiempo real, GPS incluido.</p>
 </div>
 
-<!-- ROLE LEGEND -->
-<div class="roles">
-  <div class="role-badge" style="border-color:var(--amber);color:var(--amber)">🔑 Admin</div>
-  <div class="role-badge" style="border-color:var(--blue);color:var(--blue)">👤 Colaborador</div>
-</div>
-
-<!-- CURRENCY SELECTOR -->
-<div style="display:flex;justify-content:center;margin-bottom:16px">
-  <div style="background:var(--card);border:1.5px solid var(--border);border-radius:100px;display:flex;align-items:center;gap:8px;padding:8px 16px">
-    <span style="font-size:13px;color:var(--t3);font-weight:600">💱</span>
-    <select id="currency-select" onchange="setCurrency(this.value)" style="background:transparent;border:none;color:var(--t1);font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;outline:none;cursor:pointer">
+<!-- CURRENCY -->
+<div class="currency-bar">
+  <div class="currency-wrap">
+    <label>💱 Moneda:</label>
+    <select id="currency-select" onchange="setCurrency(this.value)">
       <option value="COP">🇨🇴 COP — Peso colombiano</option>
       <option value="BRL">🇧🇷 R$ — Real brasileño</option>
       <option value="MXN">🇲🇽 MX$ — Peso mexicano</option>
@@ -179,76 +203,97 @@ h1 span{color:var(--green)}
 
 <!-- TABS -->
 <div class="tabs">
-  <button class="tab active" onclick="showTab('admin')">🔑 Admin</button>
-  <button class="tab" onclick="showTab('colab')">👤 Colaborador</button>
-  <button class="tab" onclick="showTab('registro')">➕ Registrar</button>
-  <button class="tab" onclick="showTab('rutas')">📍 Rutas</button>
+  <button class="tab active" onclick="showTab('admin',this)">🔑 Admin</button>
+  <button class="tab" onclick="showTab('colab',this)">👤 Colaborador</button>
+  <button class="tab" onclick="showTab('registro',this)">➕ Registrar</button>
+  <button class="tab" onclick="showTab('rutas',this)">📍 Rutas</button>
 </div>
 
-<!-- ═══ ADMIN PANEL ═══ -->
+<!-- ═══ ADMIN ═══ -->
 <div class="panel active" id="panel-admin">
   <div class="wrap">
     <div class="phone">
       <div class="topbar">
-        <div class="topbar-logo"><div class="icon">💼</div> FinControl</div>
+        <div class="topbar-left"><div class="topbar-icon">💼</div><span class="topbar-title">FinControl</span></div>
         <div class="topbar-user">🔑 Juan Pérez <div class="dot"></div></div>
       </div>
       <div class="content">
+
         <div class="stats">
-          <div class="stat"><div class="stat-label">Capital</div><div class="stat-val blue"><span id="amt-admin-cap">$ 15.000.000</span></div></div>
-          <div class="stat"><div class="stat-label">Cobrado</div><div class="stat-val green"><span id="amt-admin-cob">$ 8.400.000</span></div></div>
-          <div class="stat"><div class="stat-label">Pendiente</div><div class="stat-val amber"><span id="amt-admin-pend">$ 9.600.000</span></div></div>
-          <div class="stat"><div class="stat-label">Intereses</div><div class="stat-val green"><span id="amt-admin-int">$ 3.000.000</span></div></div>
+          <div class="stat" style="border-left:3px solid var(--blue)">
+            <div class="stat-label">Capital</div>
+            <div class="stat-val c-blue" id="amt-admin-cap">$75.000.000</div>
+          </div>
+          <div class="stat" style="border-left:3px solid var(--green)">
+            <div class="stat-label">Cobrado</div>
+            <div class="stat-val c-green" id="amt-admin-cob">$42.000.000</div>
+          </div>
+          <div class="stat" style="border-left:3px solid var(--amber)">
+            <div class="stat-label">Pendiente</div>
+            <div class="stat-val c-amber" id="amt-admin-pend">$48.000.000</div>
+          </div>
+          <div class="stat" style="border-left:3px solid var(--green)">
+            <div class="stat-label">Intereses</div>
+            <div class="stat-val c-green" id="amt-admin-int">$15.000.000</div>
+          </div>
         </div>
 
         <div class="sec">👥 Mi equipo</div>
+
         <div class="colab">
-          <div style="display:flex;justify-content:space-between">
-            <div><div class="colab-name">Manuel</div><div class="colab-meta">Capital: <b class="blue" id="amt-colab-cap">$ 5.000.000</b></div></div>
-            <span class="badge-status badge-active">Activo</span>
+          <div class="colab-head">
+            <div><div class="colab-name">Manuel</div><div class="colab-meta">Capital: <b class="c-blue" id="amt-colab-cap">$25.000.000</b></div></div>
+            <span class="badge badge-active">● Activo</span>
           </div>
-          <div class="colab-stats">
-            <div class="colab-stat"><div class="colab-stat-val blue">5</div><div class="colab-stat-lbl">Clientes</div></div>
-            <div class="colab-stat"><div class="colab-stat-val green">R$2.400</div><div class="colab-stat-lbl">Cobrado</div></div>
-            <div class="colab-stat"><div class="colab-stat-val amber">R$3.600</div><div class="colab-stat-lbl">Pendiente</div></div>
+          <div class="colab-grid">
+            <div class="colab-stat"><div class="colab-stat-val c-blue">5</div><div class="colab-stat-lbl">Clientes</div></div>
+            <div class="colab-stat"><div class="colab-stat-val c-green" id="amt-colab-cob">$12M</div><div class="colab-stat-lbl">Cobrado</div></div>
+            <div class="colab-stat"><div class="colab-stat-val c-amber" id="amt-colab-pend">$18M</div><div class="colab-stat-lbl">Pendiente</div></div>
           </div>
           <div class="colab-btns">
             <button class="btn btn-red" onclick="showToast('⛔ Manuel bloqueado')">Bloquear</button>
-            <button class="btn btn-gray" onclick="showToast('🗑️ Eliminado')">Eliminar</button>
+            <button class="btn btn-gray" onclick="showToast('🗑️ Manuel eliminado')">Eliminar</button>
           </div>
         </div>
 
         <div class="colab">
-          <div style="display:flex;justify-content:space-between">
-            <div><div class="colab-name">Tati</div><div class="colab-meta">Capital: <b class="blue" id="amt-colab2-cap">$ 3.000.000</b></div></div>
-            <span class="badge-status badge-active">Activo</span>
+          <div class="colab-head">
+            <div><div class="colab-name">Tati</div><div class="colab-meta">Capital: <b class="c-blue" id="amt-colab2-cap">$15.000.000</b></div></div>
+            <span class="badge badge-active">● Activo</span>
           </div>
-          <div class="colab-stats">
-            <div class="colab-stat"><div class="colab-stat-val blue">4</div><div class="colab-stat-lbl">Clientes</div></div>
-            <div class="colab-stat"><div class="colab-stat-val green">R$1.800</div><div class="colab-stat-lbl">Cobrado</div></div>
-            <div class="colab-stat"><div class="colab-stat-val red">R$600</div><div class="colab-stat-lbl">Mora</div></div>
+          <div class="colab-grid">
+            <div class="colab-stat"><div class="colab-stat-val c-blue">4</div><div class="colab-stat-lbl">Clientes</div></div>
+            <div class="colab-stat"><div class="colab-stat-val c-green">$9M</div><div class="colab-stat-lbl">Cobrado</div></div>
+            <div class="colab-stat"><div class="colab-stat-val c-red">$3M</div><div class="colab-stat-lbl">Mora</div></div>
+          </div>
+          <div class="colab-btns">
+            <button class="btn btn-red" onclick="showToast('⛔ Tati bloqueada')">Bloquear</button>
+            <button class="btn btn-gray" onclick="showToast('🗑️ Tati eliminada')">Eliminar</button>
           </div>
         </div>
 
-        <div class="sec">📊 Préstamos activos</div>
+        <div class="sec">📋 Préstamos activos</div>
+
         <div class="loan">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div><div class="loan-name">Carlos Mendoza</div><div class="loan-meta"><span>📍 Centro</span><span>Vence: 29/3</span></div></div>
-            <span class="badge-status badge-urgent">Urgente</span>
+            <span class="badge badge-urgent">⚠️ Urgente</span>
           </div>
-          <div class="loan-amt" id="amt-loan-carlos">$ 6.000.000</div>
-          <div class="loan-progress"><div class="loan-bar" style="width:60%;background:var(--amber)"></div></div>
-          <div style="font-size:11px;color:var(--t3);margin-top:4px">Cuota diaria: R$ 60,00 · 12/20 cobradas</div>
+          <div class="loan-amt" id="amt-loan-carlos">$6.000.000</div>
+          <div class="loan-prog"><div class="loan-bar" style="width:60%;background:var(--amber)"></div></div>
+          <div class="loan-note">Cuota diaria: <b id="cuota-carlos">$300.000</b> · 12/20 cobradas</div>
         </div>
+
         <div class="loan">
-          <div style="display:flex;justify-content:space-between">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div><div class="loan-name">María García</div><div class="loan-meta"><span>📍 Norte</span><span>Vence: 5/4</span></div></div>
-            <span class="badge-status badge-active">Activo</span>
+            <span class="badge badge-active">✅ Activo</span>
           </div>
-          <div class="loan-amt" id="amt-loan-maria">$ 3.000.000</div>
-          <div class="loan-progress"><div class="loan-bar" style="width:25%;background:var(--green)"></div></div>
-          <div style="font-size:11px;color:var(--t3);margin-top:4px">Cuota diaria: R$ 30,00 · 5/20 cobradas</div>
+          <div class="loan-amt" id="amt-loan-maria">$3.000.000</div>
+          <div class="loan-prog"><div class="loan-bar" style="width:25%;background:var(--green)"></div></div>
+          <div class="loan-note">Cuota diaria: <b id="cuota-maria">$150.000</b> · 5/20 cobradas</div>
         </div>
+
       </div>
       <div class="bottomnav">
         <div class="nav-item active"><span>🏠</span>Inicio</div>
@@ -261,58 +306,76 @@ h1 span{color:var(--green)}
   </div>
 </div>
 
-<!-- ═══ COLABORADOR PANEL ═══ -->
+<!-- ═══ COLABORADOR ═══ -->
 <div class="panel" id="panel-colab">
   <div class="wrap">
     <div class="phone">
       <div class="topbar">
-        <div class="topbar-logo"><div class="icon">💼</div> FinControl</div>
+        <div class="topbar-left"><div class="topbar-icon">💼</div><span class="topbar-title">FinControl</span></div>
         <div class="topbar-user">👤 Manuel <div class="dot"></div></div>
       </div>
       <div class="content">
         <div class="stats">
-          <div class="stat"><div class="stat-label">Mi capital</div><div class="stat-val blue" id="amt-col-cap">$ 5.000.000</div></div>
-          <div class="stat"><div class="stat-label">Cobrado hoy</div><div class="stat-val green" id="amt-col-hoy">$ 360.000</div></div>
-          <div class="stat"><div class="stat-label">Pendiente</div><div class="stat-val amber" id="amt-col-pend">$ 3.600.000</div></div>
-          <div class="stat"><div class="stat-label">Clientes</div><div class="stat-val">5</div><div class="stat-sub">asignados</div></div>
+          <div class="stat" style="border-left:3px solid var(--blue)">
+            <div class="stat-label">Mi capital</div>
+            <div class="stat-val c-blue" id="amt-col-cap">$25.000.000</div>
+          </div>
+          <div class="stat" style="border-left:3px solid var(--green)">
+            <div class="stat-label">Cobrado hoy</div>
+            <div class="stat-val c-green" id="amt-col-hoy">$1.800.000</div>
+          </div>
+          <div class="stat" style="border-left:3px solid var(--amber)">
+            <div class="stat-label">Pendiente</div>
+            <div class="stat-val c-amber" id="amt-col-pend">$18.000.000</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Clientes</div>
+            <div class="stat-val">5</div>
+            <div class="stat-sub">asignados</div>
+          </div>
         </div>
 
         <div class="sec">📋 Mis clientes</div>
-        <div class="loan" onclick="showToast('💰 Cuota: R$ 60,00 registrada')">
+
+        <div class="loan">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div><div class="loan-name">Carlos Mendoza</div><div class="loan-meta"><span>📍 Centro</span><span>📞 3001234567</span></div></div>
-            <span class="badge-status badge-urgent">⚠️ Urgente</span>
+            <span class="badge badge-urgent">⚠️ Urgente</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-            <div><div style="font-size:12px;color:var(--t2)">Cuota diaria</div><div style="font-size:18px;font-weight:700;color:var(--green)"><span id="amt-cuota-carlos">$ 300.000</span></div></div>
-            <button class="btn btn-green" onclick="showToast('✅ '+fmt(AMOUNTS[document.getElementById("currency-select").value].cuotaCarlos)+' cobrado — Día 13')">✓ Cobrar</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div><div style="font-size:11px;color:var(--t3);font-weight:600">CUOTA DIARIA</div><div style="font-size:20px;font-weight:800;color:var(--green)" id="amt-cuota-carlos">$300.000</div></div>
+            <button class="btn btn-green" onclick="showToast('✅ Día 13 cobrado')">✓ Cobrar</button>
           </div>
-          <div class="loan-progress" style="margin-top:10px"><div class="loan-bar" style="width:60%;background:var(--amber)"></div></div>
+          <div class="loan-prog" style="margin-top:10px"><div class="loan-bar" style="width:60%;background:var(--amber)"></div></div>
+          <div class="loan-note">12 de 20 cuotas cobradas</div>
         </div>
 
         <div class="loan">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div><div class="loan-name">José Ramírez</div><div class="loan-meta"><span>📍 Sur</span><span>📞 3109876543</span></div></div>
-            <span class="badge-status badge-overdue">⛔ Mora</span>
+            <span class="badge badge-overdue">⛔ Mora</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-            <div><div style="font-size:12px;color:var(--t2)">Cuota diaria</div><div style="font-size:18px;font-weight:700;color:var(--red)"><span id="amt-cuota-jose">$ 225.000</span></div></div>
-            <button class="btn btn-red" onclick="showToast('✅ '+fmt(AMOUNTS[document.getElementById("currency-select").value].cuotaJose)+' cobrado — Día 18')">✓ Cobrar</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div><div style="font-size:11px;color:var(--t3);font-weight:600">CUOTA DIARIA</div><div style="font-size:20px;font-weight:800;color:var(--red)" id="amt-cuota-jose">$225.000</div></div>
+            <button class="btn btn-red" onclick="showToast('✅ Día 18 cobrado')">✓ Cobrar</button>
           </div>
-          <div class="loan-progress" style="margin-top:10px"><div class="loan-bar" style="width:85%;background:var(--red)"></div></div>
+          <div class="loan-prog" style="margin-top:10px"><div class="loan-bar" style="width:85%;background:var(--red)"></div></div>
+          <div class="loan-note">17 de 20 cuotas · 3 días en mora</div>
         </div>
 
         <div class="loan">
           <div style="display:flex;justify-content:space-between;align-items:flex-start">
             <div><div class="loan-name">Lucia Vargas</div><div class="loan-meta"><span>📍 Centro</span><span>📞 3205551234</span></div></div>
-            <span class="badge-status badge-active">✅ Al día</span>
+            <span class="badge badge-active">✅ Al día</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px">
-            <div><div style="font-size:12px;color:var(--t2)">Cuota diaria</div><div style="font-size:18px;font-weight:700;color:var(--green)"><span id="amt-cuota-lucia">$ 150.000</span></div></div>
-            <button class="btn btn-green" onclick="showToast('✅ '+fmt(AMOUNTS[document.getElementById("currency-select").value].cuotaLucia)+' cobrado — Día 7')">✓ Cobrar</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+            <div><div style="font-size:11px;color:var(--t3);font-weight:600">CUOTA DIARIA</div><div style="font-size:20px;font-weight:800;color:var(--green)" id="amt-cuota-lucia">$150.000</div></div>
+            <button class="btn btn-green" onclick="showToast('✅ Día 7 cobrado')">✓ Cobrar</button>
           </div>
-          <div class="loan-progress" style="margin-top:10px"><div class="loan-bar" style="width:30%;background:var(--green)"></div></div>
+          <div class="loan-prog" style="margin-top:10px"><div class="loan-bar" style="width:30%;background:var(--green)"></div></div>
+          <div class="loan-note">6 de 20 cuotas cobradas</div>
         </div>
+
       </div>
       <div class="bottomnav">
         <div class="nav-item active"><span>🏠</span>Inicio</div>
@@ -324,42 +387,55 @@ h1 span{color:var(--green)}
   </div>
 </div>
 
-<!-- ═══ REGISTRO PANEL ═══ -->
+<!-- ═══ REGISTRO ═══ -->
 <div class="panel" id="panel-registro">
   <div class="wrap">
     <div class="phone">
       <div class="topbar">
-        <div class="topbar-logo"><div class="icon">💼</div> FinControl</div>
+        <div class="topbar-left"><div class="topbar-icon">💼</div><span class="topbar-title">FinControl</span></div>
         <div class="topbar-user">🔑 Juan Pérez <div class="dot"></div></div>
       </div>
       <div class="content">
-        <div class="sec">👤 Cliente</div>
-        <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" value="Pedro Álvarez" oninput="calcDemo()"></div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Cédula</label><input class="form-input" value="1234567890"></div>
-          <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" value="3001234567"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Zona</label><div style="display:flex;gap:6px"><input class="form-input" id="demo-zona" value="Centro" style="flex:1"><button style="width:38px;height:42px;border-radius:8px;border:1.5px solid var(--border);background:var(--bg);font-size:16px;cursor:pointer" onclick="showToast('📍 Zona: Centro detectada')">📍</button></div></div>
-          <div class="form-group"><label class="form-label">Dirección</label><input class="form-input" value="Calle 10 # 5-20"></div>
+
+        <div class="form-section">
+          <div class="form-sec-title">👤 Cliente</div>
+          <div class="form-body">
+            <div class="frow">
+              <div class="fg"><label class="fl">Nombre</label><input class="fi" value="Pedro Álvarez"></div>
+              <div class="fg"><label class="fl">Cédula</label><input class="fi" value="1234567890"></div>
+            </div>
+            <div class="frow">
+              <div class="fg"><label class="fl">Teléfono</label><input class="fi" value="3001234567"></div>
+              <div class="fg"><label class="fl">Zona</label>
+                <div style="display:flex;gap:6px">
+                  <input class="fi" value="Centro" style="flex:1">
+                  <button style="width:40px;height:40px;border-radius:8px;border:1.5px solid var(--bdr);background:#fff;font-size:16px;cursor:pointer" onclick="showToast('📍 Zona: Centro detectada')">📍</button>
+                </div>
+              </div>
+            </div>
+            <div class="fg"><label class="fl">Dirección</label><input class="fi" value="Calle 10 # 5-20"></div>
+          </div>
         </div>
 
-        <div class="sec">💰 Préstamo</div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Monto (R$)</label><input class="form-input" id="demo-amt" type="number" value="1000" oninput="calcDemo()"></div>
-          <div class="form-group"><label class="form-label">Interés (%)</label><input class="form-input" id="demo-rate" type="number" value="20" oninput="calcDemo()"></div>
-        </div>
-        <div class="form-row">
-          <div class="form-group"><label class="form-label">Cuotas diarias</label><input class="form-input" id="demo-cuotas" type="number" value="20" oninput="calcDemo()"></div>
-          <div class="form-group"><label class="form-label">Tipo</label><select class="form-input"><option>Comercial</option><option>Personal</option></select></div>
-        </div>
-
-        <div class="form-preview" id="demo-preview">
-          <div class="preview-row"><span style="color:var(--t2)">Capital</span><span class="blue" id="prev-cap">R$ 1.000,00</span></div>
-          <div class="preview-row"><span style="color:var(--t2)">Interés (20%)</span><span class="amber" id="prev-int">R$ 200,00</span></div>
-          <div class="preview-row"><span style="color:var(--t2)">Total a cobrar</span><span id="prev-total" style="font-weight:700">R$ 1.200,00</span></div>
-          <div class="preview-row"><span style="color:var(--t2)">Plazo</span><span id="prev-dias">20 días</span></div>
-          <div class="preview-row" style="border-top:1px solid var(--border);padding-top:8px;margin-top:4px"><span style="font-weight:700">💰 Cuota diaria × 20</span><span class="green" style="font-size:16px;font-weight:700" id="prev-cuota">R$ 60,00</span></div>
+        <div class="form-section">
+          <div class="form-sec-title">💰 Préstamo</div>
+          <div class="form-body">
+            <div class="frow">
+              <div class="fg"><label class="fl">Monto</label><input class="fi" id="demo-amt" type="number" value="500000" oninput="calcDemo()"></div>
+              <div class="fg"><label class="fl">Interés (%)</label><input class="fi" id="demo-rate" type="number" value="20" oninput="calcDemo()"></div>
+            </div>
+            <div class="frow">
+              <div class="fg"><label class="fl">Cuotas diarias</label><input class="fi" id="demo-cuotas" type="number" value="20" oninput="calcDemo()"></div>
+              <div class="fg"><label class="fl">Tipo</label><select class="fi"><option>Comercial</option><option>Personal</option></select></div>
+            </div>
+            <div class="preview">
+              <div class="prev-row"><span style="color:var(--t2)">Capital</span><span class="c-blue" id="prev-cap">$500.000</span></div>
+              <div class="prev-row"><span style="color:var(--t2)">Interés (20%)</span><span class="c-amber" id="prev-int">$100.000</span></div>
+              <div class="prev-row"><span style="color:var(--t2)">Plazo</span><span id="prev-dias">20 días</span></div>
+              <div class="prev-total"><span>💰 Cuota diaria × 20</span><span class="c-green" id="prev-cuota">$30.000</span></div>
+              <div style="display:flex;justify-content:space-between;font-size:13px;padding-top:6px"><span style="font-weight:700">TOTAL A COBRAR</span><span style="font-weight:800;color:var(--blue);font-size:15px" id="prev-total-amt">$600.000</span></div>
+            </div>
+          </div>
         </div>
 
         <button class="big-btn" onclick="showToast('✅ Préstamo registrado — Pedro Álvarez')">💾 Registrar préstamo</button>
@@ -375,46 +451,46 @@ h1 span{color:var(--green)}
   </div>
 </div>
 
-<!-- ═══ RUTAS PANEL ═══ -->
+<!-- ═══ RUTAS ═══ -->
 <div class="panel" id="panel-rutas">
   <div class="wrap">
     <div class="phone">
       <div class="topbar">
-        <div class="topbar-logo"><div class="icon">💼</div> FinControl</div>
+        <div class="topbar-left"><div class="topbar-icon">💼</div><span class="topbar-title">FinControl</span></div>
         <div class="topbar-user">👤 Manuel <div class="dot"></div></div>
       </div>
       <div class="content">
         <div class="sec">📍 Ruta de cobro — hoy</div>
 
         <div class="route-zone">
-          <div class="route-zone-header"><span>📍 Centro</span><span class="green">3 pendientes</span></div>
+          <div class="route-head"><span>📍 Centro</span><span class="c-green">3 pendientes</span></div>
           <div class="route-item">
-            <div><div style="font-weight:700;font-size:14px">Carlos Mendoza</div><div style="font-size:12px;color:var(--amber)">⚠️ Vence en 2 días · Calle 10 #5-20</div></div>
-            <button class="btn btn-green" onclick="showToast('📞 Llamando a Carlos...')">📞</button>
+            <div><div class="route-name">Carlos Mendoza</div><div class="route-meta c-amber">⚠️ Vence en 2 días · Calle 10 #5-20</div></div>
+            <button class="btn btn-blue" onclick="showToast('📞 Llamando a Carlos...')">📞</button>
           </div>
           <div class="route-item">
-            <div><div style="font-weight:700;font-size:14px">Lucia Vargas</div><div style="font-size:12px;color:var(--green)">✅ Al día · Calle 12 #3-15</div></div>
-            <button class="btn btn-green" onclick="showToast('📞 Llamando a Lucia...')">📞</button>
+            <div><div class="route-name">Lucia Vargas</div><div class="route-meta" style="color:var(--green)">✅ Al día · Calle 12 #3-15</div></div>
+            <button class="btn btn-blue" onclick="showToast('📞 Llamando a Lucia...')">📞</button>
           </div>
           <div class="route-item">
-            <div><div style="font-weight:700;font-size:14px">Ana Torres</div><div style="font-size:12px;color:var(--green)">✅ Al día · Carrera 8 #20-5</div></div>
-            <button class="btn btn-green" onclick="showToast('📞 Llamando a Ana...')">📞</button>
+            <div><div class="route-name">Ana Torres</div><div class="route-meta" style="color:var(--green)">✅ Al día · Carrera 8 #20-5</div></div>
+            <button class="btn btn-blue" onclick="showToast('📞 Llamando a Ana...')">📞</button>
           </div>
         </div>
 
         <div class="route-zone">
-          <div class="route-zone-header"><span>📍 Sur</span><span class="red">1 en mora</span></div>
+          <div class="route-head"><span>📍 Sur</span><span class="c-red">1 en mora</span></div>
           <div class="route-item">
-            <div><div style="font-weight:700;font-size:14px">José Ramírez</div><div style="font-size:12px;color:var(--red)">⛔ En mora — 3 días vencido · Av. Sur #45</div></div>
+            <div><div class="route-name">José Ramírez</div><div class="route-meta c-red">⛔ En mora — 3 días vencido · Av. Sur #45</div></div>
             <button class="btn btn-red" onclick="showToast('📞 Llamando a José...')">📞</button>
           </div>
         </div>
 
-        <div style="background:var(--card2);border-radius:var(--r);border:1px solid var(--border);padding:14px;margin-top:4px">
-          <div style="font-size:12px;color:var(--t2);margin-bottom:8px">Resumen del día</div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>Por cobrar</span><span class="green">R$ 195,00</span></div>
-          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px"><span>Clientes urgentes</span><span class="amber">1</span></div>
-          <div style="display:flex;justify-content:space-between;font-size:13px"><span>En mora</span><span class="red">1</span></div>
+        <div class="card card-pad" style="margin-top:4px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.8px;color:var(--t3);text-transform:uppercase;margin-bottom:10px">Resumen del día</div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bdr)"><span style="color:var(--t2)">Por cobrar</span><span class="c-green" style="font-weight:700" id="amt-ruta-total">$975.000</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px solid var(--bdr)"><span style="color:var(--t2)">Urgentes</span><span class="c-amber" style="font-weight:700">1</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:6px 0"><span style="color:var(--t2)">En mora</span><span class="c-red" style="font-weight:700">1</span></div>
         </div>
       </div>
       <div class="bottomnav">
@@ -429,96 +505,61 @@ h1 span{color:var(--green)}
 </div>
 
 <!-- FEATURES -->
-<div style="max-width:420px;margin:32px auto 0;padding:0 16px">
-  <div style="text-align:center;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--t3);text-transform:uppercase;margin-bottom:16px">Incluye todo esto</div>
-  <div class="features" style="max-width:100%;padding:0">
+<div class="wrap" style="padding-top:8px">
+  <div class="sec" style="justify-content:center">Incluye todo esto</div>
+  <div class="features">
     <div class="feature"><div class="feature-icon">🔒</div><div class="feature-title">Acceso por PIN</div><div class="feature-desc">Sin usuario ni contraseña</div></div>
-    <div class="feature"><div class="feature-icon">📡</div><div class="feature-title">Tiempo real</div><div class="feature-desc">Sync automático entre devices</div></div>
-    <div class="feature"><div class="feature-icon">📍</div><div class="feature-title">GPS</div><div class="feature-desc">Ubicación del cliente automática</div></div>
+    <div class="feature"><div class="feature-icon">📡</div><div class="feature-title">Tiempo real</div><div class="feature-desc">Sync entre dispositivos</div></div>
+    <div class="feature"><div class="feature-icon">📍</div><div class="feature-title">GPS</div><div class="feature-desc">Ubicación automática</div></div>
     <div class="feature"><div class="feature-icon">⚠️</div><div class="feature-title">Alertas</div><div class="feature-desc">Multilogin y seguridad</div></div>
-    <div class="feature"><div class="feature-icon">📊</div><div class="feature-title">Reportes</div><div class="feature-desc">Utilidad, capital, pendientes</div></div>
-    <div class="feature"><div class="feature-icon">📱</div><div class="feature-title">App instalable</div><div class="feature-desc">iOS y Android sin tienda</div></div>
+    <div class="feature"><div class="feature-icon">📊</div><div class="feature-title">Reportes</div><div class="feature-desc">Capital, utilidad, mora</div></div>
+    <div class="feature"><div class="feature-icon">📱</div><div class="feature-title">Instalable</div><div class="feature-desc">iOS y Android</div></div>
   </div>
+  <button class="big-btn" style="margin-bottom:32px" onclick="showToast('📲 Mensaje enviado')">Quiero este sistema →</button>
 </div>
 
-<div style="text-align:center;padding:40px 20px 60px">
-  <div style="font-size:13px;color:var(--t3);margin-bottom:8px">¿Te interesa el sistema?</div>
-  <button class="big-btn" style="max-width:300px;margin:0 auto;display:block;background:var(--green);font-size:16px" onclick="showToast('📲 Contacto enviado')">Quiero probarlo →</button>
-</div>
-
-<!-- TOAST -->
 <div class="toast" id="toast"></div>
 
 <script>
-function showTab(name){
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('panel-'+name).classList.add('active');
-  event.target.classList.add('active');
-}
-
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg;
-  t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),2500);
-}
-
-const CURRENCIES = {
-  COP: { symbol:'$', locale:'es-CO', decimals:0, name:'COP' },
-  BRL: { symbol:'R$', locale:'pt-BR', decimals:2, name:'R$' },
-  MXN: { symbol:'MX$', locale:'es-MX', decimals:2, name:'MX$' },
-  ARS: { symbol:'AR$', locale:'es-AR', decimals:2, name:'AR$' },
-  PEN: { symbol:'S/', locale:'es-PE', decimals:2, name:'S/' },
-  CLP: { symbol:'CL$', locale:'es-CL', decimals:0, name:'CL$' },
-  USD: { symbol:'$', locale:'en-US', decimals:2, name:'USD' },
+const CURRENCIES={
+  COP:{symbol:'$',locale:'es-CO',dec:0},
+  BRL:{symbol:'R$',locale:'pt-BR',dec:2},
+  MXN:{symbol:'MX$',locale:'es-MX',dec:2},
+  ARS:{symbol:'AR$',locale:'es-AR',dec:2},
+  PEN:{symbol:'S/',locale:'es-PE',dec:2},
+  CLP:{symbol:'CL$',locale:'es-CL',dec:0},
+  USD:{symbol:'$',locale:'en-US',dec:2},
 };
-let CUR = CURRENCIES['COP'];
+let CUR=CURRENCIES['COP'];
 
-function setCurrency(code){
-  CUR = CURRENCIES[code];
-  // Update all currency displays
-  updateAllAmounts();
-  calcDemo();
-}
+const VALS={
+  COP:{adminCap:75000000,adminCob:42000000,adminPend:48000000,adminInt:15000000,colab1:25000000,colab2:15000000,loanC:6000000,loanM:3000000,cuotaC:300000,cuotaJ:225000,cuotaL:150000,colCap:25000000,colHoy:1800000,colPend:18000000,ruta:975000,demoAmt:500000},
+  BRL:{adminCap:15000,adminCob:8400,adminPend:9600,adminInt:3000,colab1:5000,colab2:3000,loanC:1200,loanM:600,cuotaC:60,cuotaJ:45,cuotaL:30,colCap:5000,colHoy:360,colPend:3600,ruta:195,demoAmt:1000},
+  MXN:{adminCap:75000,adminCob:42000,adminPend:48000,adminInt:15000,colab1:25000,colab2:15000,loanC:6000,loanM:3000,cuotaC:300,cuotaJ:225,cuotaL:150,colCap:25000,colHoy:1800,colPend:18000,ruta:975,demoAmt:5000},
+  ARS:{adminCap:7500000,adminCob:4200000,adminPend:4800000,adminInt:1500000,colab1:2500000,colab2:1500000,loanC:600000,loanM:300000,cuotaC:30000,cuotaJ:22500,cuotaL:15000,colCap:2500000,colHoy:180000,colPend:1800000,ruta:97500,demoAmt:100000},
+  PEN:{adminCap:15000,adminCob:8400,adminPend:9600,adminInt:3000,colab1:5000,colab2:3000,loanC:1200,loanM:600,cuotaC:60,cuotaJ:45,cuotaL:30,colCap:5000,colHoy:360,colPend:3600,ruta:195,demoAmt:1000},
+  CLP:{adminCap:4500000,adminCob:2520000,adminPend:2880000,adminInt:900000,colab1:1500000,colab2:900000,loanC:360000,loanM:180000,cuotaC:18000,cuotaJ:13500,cuotaL:9000,colCap:1500000,colHoy:108000,colPend:1080000,ruta:58500,demoAmt:200000},
+  USD:{adminCap:3000,adminCob:1680,adminPend:1920,adminInt:600,colab1:1000,colab2:600,loanC:240,loanM:120,cuotaC:12,cuotaJ:9,cuotaL:6,colCap:1000,colHoy:72,colPend:720,ruta:39,demoAmt:200},
+};
 
 function fmt(n){
-  const val = Number(n)||0;
-  return CUR.symbol+' '+val.toLocaleString(CUR.locale,{minimumFractionDigits:CUR.decimals,maximumFractionDigits:CUR.decimals});
+  return CUR.symbol+'\u00a0'+(Number(n)||0).toLocaleString(CUR.locale,{minimumFractionDigits:CUR.dec,maximumFractionDigits:CUR.dec});
 }
 
-const AMOUNTS = {
-  COP: { cap:5000000, cobradoHoy:360000, pendiente:3600000, cuota:300000, cuotaCarlos:300000, cuotaJose:225000, cuotaLucia:150000, adminCap:75000000, adminCob:42000000, adminPend:48000000, adminInt:15000000, colab1:25000000, colab2:15000000, loanCarlos:6000000, loanMaria:3000000 },
-  BRL: { cap:5000, cobradoHoy:360, pendiente:3600, cuota:60, cuotaCarlos:60, cuotaJose:45, cuotaLucia:30, adminCap:15000, adminCob:8400, adminPend:9600, adminInt:3000, colab1:5000, colab2:3000, loanCarlos:1200, loanMaria:600 },
-  MXN: { cap:25000, cobradoHoy:1800, pendiente:18000, cuota:300, cuotaCarlos:300, cuotaJose:225, cuotaLucia:150, adminCap:75000, adminCob:42000, adminPend:48000, adminInt:15000, colab1:25000, colab2:15000, loanCarlos:6000, loanMaria:3000 },
-  ARS: { cap:500000, cobradoHoy:36000, pendiente:360000, cuota:6000, cuotaCarlos:6000, cuotaJose:4500, cuotaLucia:3000, adminCap:1500000, adminCob:840000, adminPend:960000, adminInt:300000, colab1:500000, colab2:300000, loanCarlos:120000, loanMaria:60000 },
-  PEN: { cap:5000, cobradoHoy:360, pendiente:3600, cuota:60, cuotaCarlos:60, cuotaJose:45, cuotaLucia:30, adminCap:15000, adminCob:8400, adminPend:9600, adminInt:3000, colab1:5000, colab2:3000, loanCarlos:1200, loanMaria:600 },
-  CLP: { cap:1500000, cobradoHoy:108000, pendiente:1080000, cuota:18000, cuotaCarlos:18000, cuotaJose:13500, cuotaLucia:9000, adminCap:4500000, adminCob:2520000, adminPend:2880000, adminInt:900000, colab1:1500000, colab2:900000, loanCarlos:360000, loanMaria:180000 },
-  USD: { cap:1000, cobradoHoy:72, pendiente:720, cuota:12, cuotaCarlos:12, cuotaJose:9, cuotaLucia:6, adminCap:3000, adminCob:1680, adminPend:1920, adminInt:600, colab1:1000, colab2:600, loanCarlos:240, loanMaria:120 },
-};
-
-function updateAllAmounts(){
-  const a = AMOUNTS[document.getElementById('currency-select').value] || AMOUNTS['COP'];
-  const ids = {
-    'amt-admin-cap': a.adminCap, 'amt-admin-cob': a.adminCob,
-    'amt-admin-pend': a.adminPend, 'amt-admin-int': a.adminInt,
-    'amt-colab-cap': a.colab1, 'amt-colab2-cap': a.colab2,
-    'amt-loan-carlos': a.loanCarlos, 'amt-loan-maria': a.loanMaria,
-    'amt-col-cap': a.cap, 'amt-col-hoy': a.cobradoHoy,
-    'amt-col-pend': a.pendiente,
-    'amt-cuota-carlos': a.cuotaCarlos, 'amt-cuota-jose': a.cuotaJose,
-    'amt-cuota-lucia': a.cuotaLucia,
+function setCurrency(code){
+  CUR=CURRENCIES[code];
+  const v=VALS[code];
+  const map={
+    'amt-admin-cap':v.adminCap,'amt-admin-cob':v.adminCob,'amt-admin-pend':v.adminPend,'amt-admin-int':v.adminInt,
+    'amt-colab-cap':v.colab1,'amt-colab2-cap':v.colab2,'amt-loan-carlos':v.loanC,'amt-loan-maria':v.loanM,
+    'cuota-carlos':v.cuotaC,'cuota-maria':v.cuotaJ,
+    'amt-col-cap':v.colCap,'amt-col-hoy':v.colHoy,'amt-col-pend':v.colPend,
+    'amt-cuota-carlos':v.cuotaC,'amt-cuota-jose':v.cuotaJ,'amt-cuota-lucia':v.cuotaL,
+    'amt-ruta-total':v.ruta,
   };
-  Object.entries(ids).forEach(([id,val])=>{
-    const el=document.getElementById(id);
-    if(el) el.textContent=fmt(val);
-  });
-  // Update demo input default
-  const demoAmt = document.getElementById('demo-amt');
-  if(demoAmt && (demoAmt.value === '1000' || !demoAmt._touched)){
-    const defaults = {COP:500000,BRL:1000,MXN:5000,ARS:100000,PEN:1000,CLP:200000,USD:200};
-    demoAmt.value = defaults[document.getElementById('currency-select').value]||1000;
-  }
+  Object.entries(map).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=fmt(val);});
+  document.getElementById('demo-amt').value=v.demoAmt;
+  calcDemo();
 }
 
 function calcDemo(){
@@ -530,10 +571,26 @@ function calcDemo(){
   const cuota=Math.round(tp/nc*100)/100;
   document.getElementById('prev-cap').textContent=fmt(p);
   document.getElementById('prev-int').textContent=fmt(ti);
-  document.getElementById('prev-total').textContent=fmt(tp);
   document.getElementById('prev-dias').textContent=nc+' días';
   document.getElementById('prev-cuota').textContent=fmt(cuota);
+  document.getElementById('prev-total-amt').textContent=fmt(tp);
 }
+
+function showTab(name,el){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('panel-'+name).classList.add('active');
+  el.classList.add('active');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+calcDemo();
 </script>
 </body>
 </html>
